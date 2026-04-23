@@ -8,12 +8,25 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var taskCount: Int = 0
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text("Task Tracker")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+            Text("Stay organzied in 2026")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            
+            Text("Example")
+                .padding()
+                .background(Color.blue)
+            Text(" You have completed \(taskCount)")
+            
+            Button("Add Task"){
+                taskCount += 1
+            }
+            .buttonStyle(.borderedProminent)
         }
         .padding()
     }
